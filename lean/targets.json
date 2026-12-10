@@ -24,6 +24,30 @@
           "value": "这条猜想给出了由双边恒等式隐式定义的级数在所有正次数上的系数同余类。"
         }
       },
+      "review": {
+        "boundary_cases": "K equal to N is included, as is the zero-degree singleton window at N equal to K equal to zero. The modulus conclusion starts at degree one.",
+        "correspondence": {
+          "conclusion": "A normalized integral solution exists, and every solution has residue two modulo four in every positive degree.",
+          "correspondence": "The series, summand, normalization, coefficient windows, existence and congruence are anchored to the frozen text and Lean. The formal convention and witness obligation are recorded in the pinned archive.",
+          "definitions": "The target embeds integral formal series in rational Laurent series, uses the summand at parameter one, and extracts coefficients over symmetric integer windows.",
+          "hypotheses": "A solution has constant coefficient one and satisfies the coefficient equation for all natural degrees and radii with the radius at least the degree.",
+          "reviewer": "site-review-AWY9p0svMDyWvUbOKwZFPJpUty_JAQ8ExUCzv7IYt7w",
+          "scope": "This target addresses FORMULA (1) and the first COMMENTS item. The symmetry question in the second COMMENTS item and rational uniqueness in the archive have separate coordinates.",
+          "source_statement": "OEIS A380066 gives the generating identity in NAME and FORMULA (1) and asserts the congruence in the first COMMENTS item."
+        },
+        "dependencies": "The frozen definitions use Mathlib. The pinned TrureTuring theorem supplies the prior proof of both conjuncts.",
+        "domains": "A is an integral power series. Summands are rational Laurent series with integer index j, and the degree and radius parameters are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ff0632c99922d64dc48b761ba86dd0d67774dce789699c73f8b63229f645b772",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6460611082c35a1d4e2b1c6a61c3396af36fa96c9b375f0e5cb01a66da859de"
+        },
+        "nonvacuity": "The existential conjunct requires a normalized solution of all the coefficient equations, supplying a witness for the universal congruence.",
+        "preparer": "site-publication-b62d2fc5eb580291f933d2fc7c231614bc1f348d",
+        "reviewer": "site-review-AWY9p0svMDyWvUbOKwZFPJpUty_JAQ8ExUCzv7IYt7w",
+        "source_sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e",
+        "target_digest": "3b9e28f068aa73ffd0078f51e28ca05b205182df422e77e6dfa2f921f385d6a0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b62d2fc5eb580291f933d2fc7c231614bc1f348d",
         "sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3b9e28f068aa73ffd0078f51e28ca05b205182df422e77e6dfa2f921f385d6a0"
     }
   }
