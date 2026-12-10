@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114759-E192-oeis-a380066-hanna-bilateral-product-mod-four",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ and, for $j\\in\\mathbb Z$, write\n$$\nT_j(A,x)=x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{j-1}\\bigl(A(x)+x^j\\bigr)^{j-1}.\n$$\nCall $A$ a solution if $A(0)=1$ and it satisfies the bilateral identity\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z} T_j(A,x).\n$$\nUse the coefficientwise interpretation below. Show that a solution exists and that for every solution and every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+          "title": "Hanna’s modulo 4 conjecture for the bilateral product in OEIS A380066",
+          "value": "The conjecture gives one residue class for every positive-degree coefficient of a series defined implicitly by a bilateral identity."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$，对 $j\\in\\mathbb Z$ 记\n$$\nT_j(A,x)=x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{j-1}\\bigl(A(x)+x^j\\bigr)^{j-1}.\n$$\n若 $A(0)=1$，且按下述逐系数约定满足双边恒等式\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z} T_j(A,x).\n$$\n则称 $A$ 为一个解。证明这样的解存在，并且对每个解及每个正整数 $n$ 都有\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+          "title": "Hanna 的双边乘积模 4 同余猜想（OEIS A380066）",
+          "value": "这条猜想给出了由双边恒等式隐式定义的级数在所有正次数上的系数同余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380066, COMMENTS, first item, “Conjecture: for n > 0, a(n) == 2 (mod 4).” (archived HTML line 200). The generating identity appears in the entry heading and FORMULA (1) (lines 131 and 245). OFFSET and EXAMPLE give the initial index and coefficient (lines 184 and 263).",
+        "path": "README.md",
+        "prior_credit": "Hanna posed the congruence and listed initial coefficients in A380066. TrureTuring proves the source congruence for the unit-exponent case and establishes existence under the integral coefficient-window convention in D5.S1.Recurrence.Bilateral.BilateralProductModFourUnitExponent.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "b62d2fc5eb580291f933d2fc7c231614bc1f348d",
+        "sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e"
+      },
+      "state": "preparing",
+      "target_digest": "3b9e28f068aa73ffd0078f51e28ca05b205182df422e77e6dfa2f921f385d6a0"
+    }
+  }
 }
