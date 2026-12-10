@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ and, for $j\\in\\mathbb Z$, write",
+      "id": "integral-series",
+      "lean_fragment": "noncomputable def hannaA380066Embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ and, for $j\\in\\mathbb Z$, write\n$$\nT_j(A,x)=x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{j-1}\\bigl(A(x)+x^j\\bigr)^{j-1}.\n$$",
+      "id": "bilateral-summand",
+      "lean_fragment": "noncomputable def hannaA380066LaurentTerm (c : ℕ) (A : PowerSeries ℤ) (j : ℤ) :\n    LaurentSeries ℚ :=\n  let x := hannaA380066Embed X\n  let B := hannaA380066Embed A\n  x ^ j * B ^ j * (B ^ j + x) ^ ((c : ℤ) * j - 1) *\n    (x ^ j + B) ^ ((c : ℤ) * j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $A$ a solution if $A(0)=1$ and it satisfies the bilateral identity\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z} T_j(A,x).\n$$",
+      "id": "normalization",
+      "lean_fragment": "def hannaA380066IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ N K : ℕ, N ≤ K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the integer powers in $T_j(A,x)$ in the field $\\mathbb Q((x))$ of formal Laurent series. The bilateral identity requires that for every $N,K\\in\\mathbb Z_{\\ge 0}$ with $K\\ge N$,\n$$\n\\sum_{j=-K}^{K}[x^N]T_j(A,x)=\n\\begin{cases}\n\\frac12,&N=0,\\\\\n0,&N>0.\n\\end{cases}\n$$",
+      "id": "coefficient-windows",
+      "lean_fragment": "    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (hannaA380066LaurentTerm 1 A j).coeff (N : ℤ)) =\n        if N = 0 then (1 / 2 : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the coefficientwise interpretation below. Show that a solution exists and that for every solution and every positive integer $n$,",
+      "id": "existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A, hannaA380066IsGF A) ∧\n    ∀ A, hannaA380066IsGF A → ∀ n : ℕ, 0 < n → coeff n A % 4 = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the coefficientwise interpretation below. Show that a solution exists and that for every solution and every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "id": "positive-index-congruence",
+      "lean_fragment": "    ∀ A, hannaA380066IsGF A → ∀ n : ℕ, 0 < n → coeff n A % 4 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b62d2fc5eb580291f933d2fc7c231614bc1f348d",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies rational Laurent coefficient windows, requires one normalized integral solution and states the congruence for every such solution.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A380066. TrureTuring issue 18805 records the coefficient-window convention, and the fixed TrureTuring result proves the full formal target.",
+      "motivation": "OEIS A380066 asks whether every positive-degree coefficient of a series defined by a bilateral product identity has residue two modulo four.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$ and, for $j\\in\\mathbb Z$, write\n$$\nT_j(A,x)=x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{j-1}\\bigl(A(x)+x^j\\bigr)^{j-1}.\n$$\nCall $A$ a solution if $A(0)=1$ and it satisfies the bilateral identity\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z} T_j(A,x).\n$$\nUse the coefficientwise interpretation below. Show that a solution exists and that for every solution and every positive integer $n$,\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "title": "Hanna’s modulo 4 conjecture for the bilateral product in OEIS A380066"
+    },
+    "zh": {
+      "contribution": "冻结目标用有理 Laurent 系数窗口解释双边和，要求存在一个常数项为一的整数系数解，并断言每个这样的解在每个正次数上都满足同余。",
+      "credit": "Paul D. Hanna 在 OEIS A380066 的 COMMENTS 第一条提出同余猜想。TrureTuring 议题 18805 登记逐系数约定，固定声明证明完整形式化目标。",
+      "motivation": "OEIS A380066 的生成函数由双边乘积恒等式隐式给出。Hanna 猜想其每个正次数系数模四余二。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb Z[[x]]$，对 $j\\in\\mathbb Z$ 记\n$$\nT_j(A,x)=x^j A(x)^j\\bigl(A(x)^j+x\\bigr)^{j-1}\\bigl(A(x)+x^j\\bigr)^{j-1}.\n$$\n若 $A(0)=1$，且按下述逐系数约定满足双边恒等式\n$$\n\\frac12=\\sum_{j\\in\\mathbb Z} T_j(A,x).\n$$\n则称 $A$ 为一个解。证明这样的解存在，并且对每个解及每个正整数 $n$ 都有\n$$\na(n)\\equiv 2\\pmod 4.\n$$",
+      "title": "Hanna 的双边乘积模 4 同余猜想（OEIS A380066）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114759-E192-oeis-a380066-hanna-bilateral-product-mod-four",
+  "review_scope": {
+    "boundary_cases": "K equal to N is included, as is the zero-degree singleton window at N equal to K equal to zero. The modulus conclusion starts at degree one.",
+    "correspondence": {
+      "conclusion": "A normalized integral solution exists, and every solution has residue two modulo four in every positive degree.",
+      "correspondence": "The series, summand, normalization, coefficient windows, existence and congruence are anchored to the frozen text and Lean. The formal convention and witness obligation are recorded in the pinned archive.",
+      "definitions": "The target embeds integral formal series in rational Laurent series, uses the summand at parameter one, and extracts coefficients over symmetric integer windows.",
+      "hypotheses": "A solution has constant coefficient one and satisfies the coefficient equation for all natural degrees and radii with the radius at least the degree.",
+      "reviewer": "site-review-AWY9p0svMDyWvUbOKwZFPJpUty_JAQ8ExUCzv7IYt7w",
+      "scope": "This target addresses FORMULA (1) and the first COMMENTS item. The symmetry question in the second COMMENTS item and rational uniqueness in the archive have separate coordinates.",
+      "source_statement": "OEIS A380066 gives the generating identity in NAME and FORMULA (1) and asserts the congruence in the first COMMENTS item."
+    },
+    "dependencies": "The frozen definitions use Mathlib. The pinned TrureTuring theorem supplies the prior proof of both conjuncts.",
+    "domains": "A is an integral power series. Summands are rational Laurent series with integer index j, and the degree and radius parameters are natural numbers.",
+    "nonvacuity": "The existential conjunct requires a normalized solution of all the coefficient equations, supplying a witness for the universal congruence.",
+    "preparer": "site-publication-b62d2fc5eb580291f933d2fc7c231614bc1f348d",
+    "reviewer": "site-review-AWY9p0svMDyWvUbOKwZFPJpUty_JAQ8ExUCzv7IYt7w",
+    "source_sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e",
+    "target_digest": "3b9e28f068aa73ffd0078f51e28ca05b205182df422e77e6dfa2f921f385d6a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A380066, COMMENTS, first item, “Conjecture: for n > 0, a(n) == 2 (mod 4).” (archived HTML line 200). The generating identity appears in the entry heading and FORMULA (1) (lines 131 and 245). OFFSET and EXAMPLE give the initial index and coefficient (lines 184 and 263).",
+    "path": "README.md",
+    "prior_credit": "Hanna posed the congruence and listed initial coefficients in A380066. TrureTuring proves the source congruence for the unit-exponent case and establishes existence under the integral coefficient-window convention in D5.S1.Recurrence.Bilateral.BilateralProductModFourUnitExponent.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "b62d2fc5eb580291f933d2fc7c231614bc1f348d",
+    "sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e"
+  },
+  "source_digest": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e",
+  "sources": {
+    "README.md": {
+      "sha256": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.PowerSeries.WellKnown\n\nopen PowerSeries\nopen scoped BigOperators\n\n/-- View an integral power series as a rational Laurent series. -/\nnoncomputable def hannaA380066Embed : PowerSeries ℤ →+* LaurentSeries ℚ :=\n  (HahnSeries.ofPowerSeries ℤ ℚ).comp (PowerSeries.map (Int.castRingHom ℚ))\n\n/-- The bilateral summand for exponent parameter c, specialized to 1 below. -/\nnoncomputable def hannaA380066LaurentTerm (c : ℕ) (A : PowerSeries ℤ) (j : ℤ) :\n    LaurentSeries ℚ :=\n  let x := hannaA380066Embed X\n  let B := hannaA380066Embed A\n  x ^ j * B ^ j * (B ^ j + x) ^ ((c : ℤ) * j - 1) *\n    (x ^ j + B) ^ ((c : ℤ) * j - 1)\n\n/-- A normalized solution satisfies the equation in every coefficient window. -/\ndef hannaA380066IsGF (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧\n    ∀ N K : ℕ, N ≤ K →\n      (∑ j ∈ Finset.Icc (-(K : ℤ)) K, (hannaA380066LaurentTerm 1 A j).coeff (N : ℤ)) =\n        if N = 0 then (1 / 2 : ℚ) else 0\n\n/-- Hanna's OEIS A380066 congruence with existence of a normalized solution. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA380066IsGF A) ∧\n    ∀ A, hannaA380066IsGF A → ∀ n : ℕ, 0 < n → coeff n A % 4 = 2\n",
+    "state": "preparing",
+    "target_digest": "3b9e28f068aa73ffd0078f51e28ca05b205182df422e77e6dfa2f921f385d6a0"
+  },
+  "target_id": "proposition"
+}
