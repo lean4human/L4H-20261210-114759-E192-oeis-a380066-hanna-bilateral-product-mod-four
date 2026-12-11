@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is part of the expansion and gives the constant coefficient. The OEIS OFFSET starts at zero and EXAMPLE starts with one.",
+      "clause": "integral-series",
+      "conclusion": "The coefficient in the congruence is integral. The summand and the coefficient identity are evaluated in the rational Laurent setting.",
+      "definitions": "PowerSeries ℤ stores the coefficients a(n). The embedding casts them to rational coefficients and includes the series in LaurentSeries ℚ.",
+      "dependencies": "The embedding composes PowerSeries.map along Int.castRingHom ℚ with HahnSeries.ofPowerSeries.",
+      "hypotheses": "The series has integral coefficients. Normalization and the window equations determine which elements of this carrier are solutions.",
+      "nonvacuity": "The carrier includes the constant series one. The target also requires a series satisfying every coefficient equation.",
+      "quantifiers": "The series variable ranges over integral formal power series, with a coefficient at each nonnegative integer degree.",
+      "scope_and_credit": "Hanna specifies the series and initial index in FORMULA and OFFSET. The archived binding convention makes the integral and Laurent carriers explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j equal to zero the summand is the reciprocal of (1+x)(1+A). At j equal to one both binomial exponents vanish. Negative j uses Laurent powers.",
+      "clause": "bilateral-summand",
+      "conclusion": "The term agrees with the OEIS NAME expression and with FORMULA (1) by multiplying integer powers of the two nonzero factors.",
+      "definitions": "The four factors use the embedded variable and series. At parameter one both binomial exponents are j minus one. The last addition is commutative.",
+      "dependencies": "The frozen term uses the integral-to-Laurent embedding and integer powers from Mathlib. The factor pattern comes from OEIS NAME and FORMULA (1).",
+      "hypotheses": "A normalized series has leading coefficient one. Each base receiving a negative power is nonzero in the Laurent field.",
+      "nonvacuity": "The integer index type provides all required signs and zero. In a normalized series the zero-index summand contributes constant coefficient one half.",
+      "quantifiers": "The summand takes every integer j, including negative values and zero. IsGF fixes the natural exponent parameter to one.",
+      "scope_and_credit": "The j minus one exponent is Hanna’s A380066 case. The more general helper is used at parameter one throughout the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient of A is one. The degree-zero coefficient of the bilateral sum is one half.",
+      "clause": "normalization",
+      "conclusion": "Both the existential witness and every series covered by the universal congruence are normalized at constant coefficient one.",
+      "definitions": "PowerSeries.constantCoeff A reads the degree-zero coefficient a(0) and corresponds to the formal value A(0).",
+      "dependencies": "The clause uses the integral series constantCoeff operation and the conjunction in the frozen IsGF definition.",
+      "hypotheses": "The constant-coefficient equality is a conjunct of IsGF. The coefficient identity is imposed by the other conjunct.",
+      "nonvacuity": "The constant series one meets the normalization condition. The existence conjunct requires a series that also meets the full coefficient identity.",
+      "quantifiers": "For each candidate A the solution predicate requires constant coefficient one and the coefficient equation for all admissible windows.",
+      "scope_and_credit": "The leading one appears in Hanna’s EXAMPLE and in the initialization in PROG. The archived convention explicitly requires it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree and radius both zero give the singleton interval containing j equal to zero. The least admissible radius is K equal to N.",
+      "clause": "coefficient-windows",
+      "conclusion": "The degree-N rational sum over the symmetric interval at parameter one equals one half at zero and zero at positive degrees.",
+      "definitions": "Finset.Icc contains both endpoints −K and K. The coefficient of each Laurent term is taken at the integer image of N.",
+      "dependencies": "The equality uses Laurent coefficient extraction and the frozen summand. The symmetric window convention is recorded in TrureTuring issue 18805.",
+      "hypotheses": "The window equation is a solution condition alongside normalization. The guard on the natural pair is N ≤ K.",
+      "nonvacuity": "Every degree has the window with K equal to N. The archived bound on the summand orders gives stabilization beyond this radius.",
+      "quantifiers": "For every natural degree N and natural radius K, the equation is required whenever N ≤ K, including equality.",
+      "scope_and_credit": "Hanna gives the bilateral identity in FORMULA (1). The archived binding convention supplies the formal coefficientwise interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single witness must satisfy the condition at degree zero and at every positive degree for all corresponding admissible radii.",
+      "clause": "existence",
+      "conclusion": "At least one normalized integral solution exists under the fixed coefficient-window interpretation of the equation.",
+      "definitions": "A witness is an integral series with constant coefficient one that satisfies the bilateral coefficient identity in every admissible window.",
+      "dependencies": "The existential conjunct invokes the frozen IsGF predicate. The pinned TrureTuring result supplies the witness for the corresponding predicate.",
+      "hypotheses": "The normalization and all window equations are obligations on the witness. Existence is an unconditional conjunct of the proposition.",
+      "nonvacuity": "The existential statement provides an actual member of the class of solutions covered by the universal congruence.",
+      "quantifiers": "The first conjunct existentially quantifies A over PowerSeries ℤ, as determined by the argument type of hannaA380066IsGF.",
+      "scope_and_credit": "OEIS presents a generating function and initial terms. The archived target explicitly requires existence, whose proof is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one is included, and degree zero is controlled by the normalization equation with coefficient one.",
+      "clause": "positive-index-congruence",
+      "conclusion": "Every qualified coefficient has residue two modulo four, in the affirmative direction of Hanna’s conjecture.",
+      "definitions": "The integer remainder equality coeff n A % 4 = 2 is the residue class two modulo the positive modulus four.",
+      "dependencies": "The congruence uses integral coefficient extraction and integer remainder. HannaA380066.claim has the same universal conjunct.",
+      "hypotheses": "The implication assumes IsGF for an arbitrary A and a strictly positive degree n.",
+      "nonvacuity": "The existence conjunct supplies a qualifying series, and degree one witnesses the positive-index condition.",
+      "quantifiers": "Each integral series A satisfying IsGF is covered at every natural degree n with 0 < n.",
+      "scope_and_credit": "The result addresses Paul D. Hanna’s first COMMENTS item in A380066. TrureTuring proves it under the recorded convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6460611082c35a1d4e2b1c6a61c3396af36fa96c9b375f0e5cb01a66da859de",
+  "repository": "lean4human/L4H-20261210-114759-E192-oeis-a380066-hanna-bilateral-product-mod-four",
+  "reviewer_operation": "site-review-AWY9p0svMDyWvUbOKwZFPJpUty_JAQ8ExUCzv7IYt7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the series and integer-indexed bilateral identity from OEIS A380066, its normalization from EXAMPLE and the archived coefficient-window convention. Target.lean implements the same series and summand, all admissible windows, an existence obligation and the positive-index congruence for every solution. Together these clauses cover the first COMMENTS item under the binding convention. The second COMMENTS item and the rational uniqueness question in the archive have separate coordinates.",
+  "source_digest": "a99aa33614ea81ad48ec64b473bfb6876aaedb00027b11b516a06e4b2497790e",
+  "target_id": "proposition"
+}
